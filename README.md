@@ -7,7 +7,7 @@ Two projects share this repo:
 
 - **JPJ registration warehouse (real data, current).** 1,436,804 official JPJ car registrations (2025-01 to 2026-08) go through Python validation and a single-node HDFS / Hive / YARN run into 1,536 aggregates, served read-only from MySQL 8.4.6 through a fixed-SQL API and a local web page. Hive, an independent Python pass and MySQL agree on all 1,536 aggregates, and 130 query reconciliations pass; CI repeats the MySQL acceptance. A rebuild from the official files matched all 1,536 aggregates on 2026-11-03; the publisher has since revised both files, so on 2026-12-23 the same rebuild gave 1,437,573 registrations (+769) and no longer equals the frozen snapshot.
 - **Ask-the-data demo (synthetic data, legacy).** A rule parser, whitelisted SQL templates and a guard that stops on ambiguous questions: 266 template × filter combinations match an independent oracle; on a self-written 30-question suite it answers 22 and stops 8, and with the guard off all 8 get a silent answer.
-- **Limits.** The Hive/YARN run is a one-off single-node lab run (2026-09-17 evidence), not re-run in CI; MySQL stores aggregates, not the 1.4M records; the demo's monthly, regional and channel splits are synthetic, and two of its 2025 "TIV" anchors equal JPJ registration counts exactly ([comparison](#演示锚点与仓内-jpj-登记数对照)). Questions and gold answers are self-written. Development was AI-assisted.
+- **Limits.** The Hive/YARN run is a one-off single-node lab run (2026-09-17 evidence), not re-run in CI; MySQL stores aggregates, not the 1.4M records; the demo's monthly, regional and model splits are synthetic, and two of its 2025 "TIV" anchors equal JPJ registration counts exactly ([comparison](#演示锚点与仓内-jpj-登记数对照)). Questions and gold answers are self-written. Development was AI-assisted.
 
 ## JPJ registration warehouse: Python, Hive, SQL and MySQL
 
@@ -90,7 +90,7 @@ python scripts/serve.py --demo
 由 `tests/test_readme_numbers.py` 从 README 原文里抠出来，逐个与 `eval/*.json`、`malaysia_ask/db.py`
 的常量和种子库比对——**改了数不改代码、或改了代码不改数，都会红**。
 
-![A question that names no metric is stopped with the reason code AMBIGUOUS_METRIC and the two candidate metrics spelled out](docs/img/ask_stop.png)
+![A question that names no metric is stopped, and the page asks which of the two is meant: wholesale (TIV) or registrations](docs/img/ask_stop.png)
 
 ## 上牌怎么生成的（批发 ≠ 上牌）
 

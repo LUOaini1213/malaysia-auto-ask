@@ -1,4 +1,4 @@
-"""Malaysia auto-market ask-data demo: public annual TIV anchors, seeded month/region/model splits."""
+"""Malaysia auto-market ask-data demo: public annual TIV anchors, month/region/model splits by fixed weights."""
 
 from .ask import ask
 from .brief import draft_note
