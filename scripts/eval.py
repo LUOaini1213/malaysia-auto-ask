@@ -5,7 +5,7 @@
     python scripts/eval.py --check   # 重跑但不写文件，与已提交的 eval/last_run.json
                                      # 逐字段比对，漂移则退出 1
 
---check 是给 CI 用的：仓里提交的 eval/last_run.json 是面试官在 GitHub 网页上
+--check 是给 CI 用的：仓里提交的 eval/last_run.json 是读者在 GitHub 网页上
 真正会读到的那份，它必须和当前代码跑出来的结果逐字段相同。比对复用
 scripts/ablation.py 的 _compare，两份评测产物用同一套判定。
 """
