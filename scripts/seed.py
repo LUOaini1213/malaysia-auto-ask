@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Rebuild the demo database (SQLite) from the brand-year anchors and the fixed seed in malaysia_ask/db.py.
+"""Rebuild the demo database (SQLite) from the brand-year anchors and the fixed split weights in malaysia_ask/db.py.
 
     python scripts/seed.py        # prints the path of the database it wrote
 """

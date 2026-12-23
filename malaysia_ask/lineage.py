@@ -57,7 +57,7 @@ NODES: list[dict] = [
         "grain": "year, month, model, region",
         "owner": "demo.metrics",
         "version": "2026.08.2",
-        "note": "明细事实表。tiv_units 与 registration_units 分列。月×区×车型是种子拆分。",
+        "note": "明细事实表。tiv_units 与 registration_units 分列。月×区×车型是按固定权重拆分的。",
         "aliases": ["dwd", "明细", "fact_month", "哪张表", "从哪来", "溯源"],
     },
     {
@@ -165,7 +165,7 @@ EDGES: list[dict] = [
     {
         "src": "ods.brand_year_anchor",
         "dst": "dwd.fact_month",
-        "transform": "年合计按固定种子拆到月×车型×区域；上牌列再按区域偏置。演示拆分，不是协会明细。",
+        "transform": "年合计按固定权重拆到月×车型×区域；上牌列再按区域偏置。演示拆分，不是协会明细。",
         "grain": "year,brand → year,month,model,region",
     },
     {

@@ -51,7 +51,7 @@ class AnchorVsJpj(unittest.TestCase):
     def test_interpretation_follows_the_artifact(self):
         section = self.section()
         self.assertEqual(ARTIFACT["exact_matches"], ["Perodua", "BYD"])
-        self.assertIn("Perodua、BYD 两个锚点与 JPJ 登记数逐台相等", section)
+        self.assertIn("Perodua、BYD 两个锚点与 JPJ 全年登记数完全相等", section)
         proton = next(b for b in ARTIFACT["brands"] if b["brand"] == "Proton")
         self.assertEqual(int(re.search(r"Proton 只差 (\d+) 台", section).group(1)), proton["difference"])
         self.assertEqual(ARTIFACT["honda_above_toyota"], {"demo_anchor": True, "jpj": False})
