@@ -1,23 +1,16 @@
 name: JPJ rebuild from the official files
 
 # Downloads the two public JPJ Parquet files (about 1.2 MB, CC BY 4.0), rebuilds
-# the curated partitions and the independent Python oracle, and fails unless the
-# 1,536 aggregates equal warehouse/serving/inputs/expected_aggregates.tsv.
-# The official 2026 file has been refreshed past the 2026-09-17 snapshot, so the
-# build cuts it back to data_asof 2026-08-31 and counts the excluded rows.
-# A red run here can also mean the publisher revised rows dated on or before
-# 2026-08-31; compare the printed sha256 values with warehouse/jpj/data_sources.json.
+# the curated partitions and the independent Python oracle, and compares the
+# aggregates with warehouse/serving/inputs/expected_aggregates.tsv.
+# Manual only: the result depends on files the publisher keeps changing. It was
+# identical on 2026-11-03; by 2026-12-23 both files had been revised before the
+# 2026-08-31 cut-off (+769 rows), so a red run now shows that difference, not a
+# bug. See warehouse/evidence/refresh_check_20261223.json. The pipeline's own
+# logic is tested offline in jpj-unit.yml on every push.
 
 on:
   workflow_dispatch:
-  push:
-    paths:
-      - 'warehouse/jpj/**'
-      - '.github/workflows/jpj-reproduce.yml'
-  pull_request:
-    paths:
-      - 'warehouse/jpj/**'
-      - '.github/workflows/jpj-reproduce.yml'
 
 jobs:
   rebuild:

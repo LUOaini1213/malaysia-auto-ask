@@ -75,6 +75,10 @@ def main() -> int:
     print(text, end="")
     if not result["identical"]:
         print("MISMATCH: fresh aggregates differ from the committed snapshot", file=sys.stderr)
+        revised = [y for y, item in result["years"].items() if item["matches_recorded_snapshot"] is False]
+        if revised and result["check_status"] == "passed":
+            print("The official file changed since the snapshot for: " + ", ".join(revised)
+                  + ". The pipeline's own check passed, so read this as a difference in the source.", file=sys.stderr)
         return 1
     return 0
 

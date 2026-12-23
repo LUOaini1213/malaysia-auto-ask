@@ -3,7 +3,7 @@
 
 tests/test_readme_numbers.py pins the legacy demo's numbers. This file pins the
 real-data headline (1,436,804 / 1,536 / 20 partitions / 30 tests / 130 query
-checks / the 2026-11-03 refresh re-run) to the committed evidence files, and the
+checks / the 2026-11-03 and 2026-12-23 re-runs) to the committed evidence files, and the
 first-screen demo summary to the evaluation artifacts. Standard library only.
 """
 import json
@@ -23,6 +23,7 @@ VALIDATION = json.loads((EVIDENCE / "validation.json").read_text(encoding="utf-8
 ACCEPTANCE = json.loads((ROOT / "warehouse" / "serving" / "evidence" / "20260918" / "acceptance.json")
                         .read_text(encoding="utf-8"))
 REFRESH = json.loads((ROOT / "warehouse" / "evidence" / "refresh_check_20261103.json").read_text(encoding="utf-8"))
+REVISED = json.loads((ROOT / "warehouse" / "evidence" / "refresh_check_20261223.json").read_text(encoding="utf-8"))
 LAST_RUN = json.loads((ROOT / "eval" / "last_run.json").read_text(encoding="utf-8"))
 ABLATION = json.loads((ROOT / "eval" / "ablation.json").read_text(encoding="utf-8"))
 
@@ -55,6 +56,9 @@ class EvidenceIsSelfConsistent(unittest.TestCase):
         self.assertEqual(sum(p["rows"] for p in partitions), TOTAL)
         self.assertTrue(REFRESH["identical"])
         self.assertEqual((REFRESH["rows"], REFRESH["aggregate_rows"]), (TOTAL, GROUPS))
+        self.assertFalse(REVISED["identical"])
+        self.assertEqual(REVISED["check_status"], "passed")
+        self.assertEqual({y["matches_recorded_snapshot"] for y in REVISED["years"].values()}, {False})
 
 
 class Readmes(unittest.TestCase):
@@ -70,7 +74,10 @@ class Readmes(unittest.TestCase):
         self.assertEqual(n(self.grab(head, r"run into ([\d,]+) aggregates")), GROUPS)
         agree, recon = self.grab(head, r"agree on all ([\d,]+) aggregates, and (\d+) query reconciliations")
         self.assertEqual((n(agree), int(recon)), (GROUPS, RECON))
-        self.assertEqual(n(self.grab(head, r"rebuilds the ([\d,]+) aggregates")), REFRESH["aggregate_rows"])
+        rebuilt, day = self.grab(head, r"matched all ([\d,]+) aggregates on (\d{4}-\d\d-\d\d)")
+        self.assertEqual((n(rebuilt), day), (REFRESH["aggregate_rows"], REFRESH["checked_at"]))
+        day, rows, more = self.grab(head, r"on (\d{4}-\d\d-\d\d) the same rebuild gave ([\d,]+) registrations \(\+([\d,]+)\)")
+        self.assertEqual((day, n(rows), n(more)), (REVISED["checked_at"], REVISED["rows"], REVISED["rows"] - TOTAL))
         self.assertEqual(int(self.grab(head, r"(\d+) template × filter combinations")), ORACLE_COMBINATIONS)
         cases, answered, stopped = self.grab(head, r"(\d+)-question suite it answers (\d+) and stops (\d+)")
         summary = LAST_RUN["summary"]
@@ -105,6 +112,8 @@ class Readmes(unittest.TestCase):
         self.assertEqual(n(file_rows), y2026["rows"] + y2026["excluded_after_data_asof"])
         self.assertEqual(n(excluded), y2026["excluded_after_data_asof"])
         self.assertEqual((n(kept), n(groups)), (REFRESH["rows"], REFRESH["aggregate_rows"]))
+        rows, more, groups = self.grab(text, r"保留 ([\d,]+) 行（多 ([\d,]+) 行），汇总 ([\d,]+) 项")
+        self.assertEqual((n(rows), n(more), n(groups)), (REVISED["rows"], REVISED["rows"] - TOTAL, REVISED["aggregate_rows"]))
         self.assertNotIn("面试", text)
 
     def test_serving_readme(self):
