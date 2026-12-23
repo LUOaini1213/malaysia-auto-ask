@@ -1,0 +1,27 @@
+name: JPJ rebuild from the official files
+
+# Downloads the two public JPJ Parquet files (about 1.2 MB, CC BY 4.0), rebuilds
+# the curated partitions and the independent Python oracle, and compares the
+# aggregates with warehouse/serving/inputs/expected_aggregates.tsv.
+# Manual only: the result depends on files the publisher keeps changing. It was
+# identical on 2026-11-03; by 2026-12-23 both files had been revised before the
+# 2026-08-31 cut-off (+769 rows), so a red run now shows that difference, not a
+# bug. See warehouse/evidence/refresh_check_20261223.json. The pipeline's own
+# logic is tested offline in jpj-unit.yml on every push.
+
+on:
+  workflow_dispatch:
+
+jobs:
+  rebuild:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install -r warehouse/jpj/requirements.txt
+      - run: python warehouse/jpj/pipeline.py download
+      - run: python warehouse/jpj/pipeline.py build --exclude-after-asof
+      - run: python warehouse/jpj/pipeline.py check
+      - run: python warehouse/jpj/compare_snapshot.py

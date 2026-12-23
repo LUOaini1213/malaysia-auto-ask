@@ -1,0 +1,35 @@
+{
+  "checked_at": "2026-12-23",
+  "commands": [
+    "python warehouse/jpj/pipeline.py download",
+    "python warehouse/jpj/pipeline.py build --exclude-after-asof",
+    "python warehouse/jpj/pipeline.py check",
+    "python warehouse/jpj/compare_snapshot.py --record <this file>"
+  ],
+  "data_asof": "2026-08-31",
+  "check_status": "passed",
+  "years": {
+    "2025": {
+      "source_sha256": "fc720e81ad1b40d06aa3d5c78c1b5e7b93e431a1dc9022c43e58395b8c5994a3",
+      "rows": 870327,
+      "excluded_after_data_asof": 0,
+      "after_asof_policy": "exclude_and_count",
+      "matches_recorded_snapshot": false
+    },
+    "2026": {
+      "source_sha256": "d736e1156b50bfc3acef039b023b92413897b6ade5ff74c564393c8748664fbd",
+      "rows": 567246,
+      "excluded_after_data_asof": 221167,
+      "after_asof_policy": "exclude_and_count",
+      "matches_recorded_snapshot": false
+    }
+  },
+  "rows": 1437573,
+  "aggregate_rows": 1529,
+  "committed_aggregate_rows": 1536,
+  "only_in_fresh": 165,
+  "only_in_committed": 172,
+  "fresh_aggregates_sha256_lf": "83acac923476e87a78bb8798284947b0007d151b6baca65545eeb21b3947fb25",
+  "committed_aggregates_sha256_lf": "02bbb334e24a6ec2b1805f92bdd6d4996e391536dea504f65e3a00c31fd08c35",
+  "identical": false
+}
