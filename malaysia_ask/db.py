@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """SQLite seed. Brand-year totals follow public 2024/2025 TIV-style numbers.
-Month × region × model splits are synthetic (seed=42).
+Month × region × model splits are synthetic: fixed weights, no random numbers.
 """
 from __future__ import annotations
 

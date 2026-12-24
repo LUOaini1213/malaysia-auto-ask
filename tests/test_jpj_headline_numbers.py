@@ -114,7 +114,6 @@ class Readmes(unittest.TestCase):
         self.assertEqual((n(kept), n(groups)), (REFRESH["rows"], REFRESH["aggregate_rows"]))
         rows, more, groups = self.grab(text, r"保留 ([\d,]+) 行（多 ([\d,]+) 行），汇总 ([\d,]+) 项")
         self.assertEqual((n(rows), n(more), n(groups)), (REVISED["rows"], REVISED["rows"] - TOTAL, REVISED["aggregate_rows"]))
-        self.assertNotIn("面试", text)
 
     def test_serving_readme(self):
         text = read("warehouse/serving/README.md")

@@ -7,7 +7,7 @@ Two projects share this repo:
 
 - **JPJ registration warehouse (real data, current).** 1,436,804 official JPJ car registrations (2025-01 to 2026-08) go through Python validation and a single-node HDFS / Hive / YARN run into 1,536 aggregates, served read-only from MySQL 8.4.6 through a fixed-SQL API and a local web page. Hive, an independent Python pass and MySQL agree on all 1,536 aggregates, and 130 query reconciliations pass; CI repeats the MySQL acceptance. A rebuild from the official files matched all 1,536 aggregates on 2026-11-03; the publisher has since revised both files, so on 2026-12-23 the same rebuild gave 1,437,573 registrations (+769) and no longer equals the frozen snapshot.
 - **Ask-the-data demo (synthetic data, legacy).** A rule parser, whitelisted SQL templates and a guard that stops on ambiguous questions: 266 template × filter combinations match an independent oracle; on a self-written 30-question suite it answers 22 and stops 8, and with the guard off all 8 get a silent answer.
-- **Limits.** The Hive/YARN run is a one-off single-node lab run (2026-09-17 evidence), not re-run in CI; MySQL stores aggregates, not the 1.4M records; the demo's monthly, regional and channel splits are synthetic, and two of its 2025 "TIV" anchors equal JPJ registration counts exactly ([comparison](#演示锚点与仓内-jpj-登记数对照)). Questions and gold answers are self-written. Development was AI-assisted.
+- **Limits.** The Hive/YARN run is a one-off single-node lab run (2026-09-17 evidence), not re-run in CI; MySQL stores aggregates, not the 1.4M records; the demo's monthly, regional and model splits are synthetic, and two of its 2025 "TIV" anchors equal JPJ registration counts exactly ([comparison](#演示锚点与仓内-jpj-登记数对照)). Questions and gold answers are self-written. Development was AI-assisted.
 
 ## JPJ registration warehouse: Python, Hive, SQL and MySQL
 
@@ -61,7 +61,7 @@ using Python, HDFS, Hive and YARN/Tez; its MySQL serving layer is now the defaul
 下方原有 SQLite 问数演示使用模拟月度明细；真实 JPJ 数据仓库见上文。项目用于个人开发与测试。
 
 品牌全年合计按公开报道锚定（2025 年 TIV 820,752；Perodua 359,904 等）。  
-月 × 区域 × 车型是固定种子拆出来的演示数。TIV 和上牌是两列，允许对不上。
+月 × 区域 × 车型是按固定权重拆出来的演示数。TIV 和上牌是两列，允许对不上。
 
 ## 怎么跑旧模拟演示
 
@@ -90,7 +90,7 @@ python scripts/serve.py --demo
 由 `tests/test_readme_numbers.py` 从 README 原文里抠出来，逐个与 `eval/*.json`、`malaysia_ask/db.py`
 的常量和种子库比对——**改了数不改代码、或改了代码不改数，都会红**。
 
-![A question that names no metric is stopped with the reason code AMBIGUOUS_METRIC and the two candidate metrics spelled out](docs/img/ask_stop.png)
+![A question that names no metric is stopped, and the page asks which of the two is meant: wholesale (TIV) or registrations](docs/img/ask_stop.png)
 
 ## 上牌怎么生成的（批发 ≠ 上牌）
 
@@ -126,7 +126,7 @@ reg[m] = λ[m] × tiv[m] + (1 − λ[m−1]) × tiv[m−1]
 | Chery | 15,300 | 31,666 | −51.68% |
 | 合计（演示含 Others） | 820,752 | 870,188 | |
 
-- Perodua、BYD 两个锚点与 JPJ 登记数逐台相等，Proton 只差 3 台：这些「TIV」锚点至少部分是登记口径，而不是批发数。
+- Perodua、BYD 两个锚点与 JPJ 全年登记数完全相等，Proton 只差 3 台：这些「TIV」锚点至少部分是登记口径，而不是批发数。
   所以演示里「TIV 与上牌在月度上背离」是模型设定，不是从真实数据里测出来的。
 - JPJ 里 Toyota 高于 Honda，与演示的先后相反。JPJ 统计数据集里的全部车型类别（含皮卡、厢式车），冻结汇总没有车型类别维度，
   所以这一行不能直接说明乘用车排名；但下文「最挤的一对是 Honda / Toyota」只描述演示数据内部，不能拿来推断真实市场的排名稳健性。

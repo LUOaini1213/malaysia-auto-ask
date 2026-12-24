@@ -32,7 +32,7 @@ table{border-collapse:collapse} td,th{border:1px solid #ccc;padding:4px 8px}
 .score{color:#888;font-size:12px}
 </style>
 <h1>马来西亚汽车问数（演示）</h1>
-<p class="note">品牌全年合计锚定公开 TIV 报道；月×区×车型是固定种子拆分的演示数据。分层 / 血缘 / 口径检索都在本机 SQLite 上跑，口径检索走词重叠。</p>
+<p class="note">品牌全年合计锚定公开 TIV 报道；月×区×车型是按固定权重拆分的演示数据。分层 / 血缘 / 口径检索都在本机 SQLite 上跑，口径检索走词重叠。</p>
 <p class="ex">
   <a href="/desk">海外一线工作台</a>
   <a href="/?q=2025全年协会口径TIV哪家第一">全年 TIV 谁第一</a>
